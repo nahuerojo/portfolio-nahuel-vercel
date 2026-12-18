@@ -36,12 +36,16 @@
 </head>
 
 <body>
+  <!-- Fondo Grid Interactivo -->
+  <div class="interactive-grid" aria-hidden="true"></div>
+  <div class="mouse-glow" aria-hidden="true"></div>
+
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Inicio">NG<span>.</span></a>
       <nav class="nav" aria-label="Navegación principal">
-        <a href="#sobre-mi">Sobre mí</a>
         <a href="#produccion">Portfolio</a>
+        <a href="#sobre-mi">Sobre mí</a>
         <a href="#herramientas">Herramientas</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -51,7 +55,7 @@
     <main>
       <section class="hero section" id="inicio">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="dot"></span> Buenos Aires · Disponible </div>
+          <div class="eyebrow"><span class="dot"></span> Buenos Aires · Disponible</div>
           <h1>Diseño, edito y produzco contenido. <em>Trabajo para lograr lo que buscás.</em></h1>
           <p class="hero-lead">Creador de contenido digital & diseñador con perfil híbrido: comunicación, diseño, video,
             programación y herramientas de IA para convertir ideas en piezas listas para publicar.</p>
@@ -64,8 +68,6 @@
           </div>
         </div>
         <div class="hero-art reveal">
-          <div class="hero-blob" aria-hidden="true"></div>
-          <div class="hero-ring" aria-hidden="true"></div>
           <div class="hero-frame">
             <img src="assets/images/hero-3d.png" alt="Composición 3D que representa el proceso creativo: de la idea al diseño y al contenido" loading="eager">
           </div>
@@ -82,29 +84,9 @@
         </div>
       </section>
 
-      <section class="section about" id="sobre-mi">
-        <div class="section-label reveal"></div>
-        <div class="about-grid">
-          <div class="about-intro reveal">
-            <h2>Un perfil creativo que también entiende cómo funciona la tecnología.</h2>
-          </div>
-          <div class="about-copy reveal">
-            <p>Soy comunicador social con formación en redacción, edición audiovisual y programación. Trabajo en la
-              intersección entre idea, diseño y tecnología: desarrollo piezas visuales, videos y contenidos digitales
-              con criterio de marca, velocidad de producción y apoyo de herramientas de IA.</p>
-            <p>Mi diferencial es poder moverme entre lo creativo y lo técnico: pensar una pieza, producirla, adaptarla a
-              distintos formatos y entender las herramientas digitales que hacen posible escalar el trabajo.</p>
-            <div class="skill-list" aria-label="Herramientas principales">
-              <span>Canva</span><span>Photoshop</span><span>Illustrator</span><span>CapCut</span><span>Premiere</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Programación</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section portfolio" id="produccion">
         <div class="section-head reveal">
           <div>
-            <div class="section-label"></div>
             <h2>Ideas convertidas en piezas.</h2>
           </div>
           <p>Una selección de piezas que construí como parte de mis proyectos.</p>
@@ -118,33 +100,42 @@
         </div>
 
         <div class="portfolio-grid" id="portfolioGrid">
-          <article class="project-card card-left reveal" data-category="video">
-            <a href="#" class="project-media" data-case="raiz-natural"
-              style="background-image:url('assets/images/PIEZA-08-poster.png');background-size:cover;background-position:center;">
-              <img src="assets/images/PIEZA-08-poster.png" alt="Raíz Natural — Ad de producto" loading="lazy">
+          <!-- 01: Raíz Natural (con preview en video MP4 automático) -->
+          <article class="project-card span-8 reveal" data-category="video">
+            <a href="#" class="project-media" data-case="raiz-natural">
+              <video autoplay loop muted playsinline poster="assets/images/PIEZA-08-poster.png">
+                <source src="assets/images/PIEZA-08-poster.mp4" type="video/mp4">
+              </video>
+              <span class="project-badge">Destacado · Ad</span>
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Video · Contenido con IA</span>
+              <div>
+                <span class="project-cat">Video · Contenido con IA</span>
                 <h3>Raíz Natural — Ad de producto</h3>
-              </div><span class="project-num">01</span>
+              </div>
+              <span class="project-num">01</span>
             </div>
           </article>
 
-          <!-- NUEVA TARJETA: Revista digital Raíz (abre el visor en /revista-raiz/) -->
-          <article class="project-card reveal" data-category="diseno">
+          <!-- 02: Revista digital Raíz -->
+          <article class="project-card span-4 reveal" data-category="diseno">
             <a href="revista-raiz/" class="project-media" data-external target="_blank" rel="noopener">
               <img src="revista-raiz/preview/raiz-tarjeta-portfolio.jpg"
                 alt="Raíz — Revista digital, Edición 01: tres pantallas de la revista en celular" loading="lazy">
+              <span class="project-badge">Editorial</span>
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Diseño editorial · Contenido con IA</span>
-                <h3>Raíz — Revista digital, Edición 01</h3>
-              </div><span class="project-num">02</span>
+              <div>
+                <span class="project-cat">Diseño editorial · IA</span>
+                <h3>Raíz — Revista digital</h3>
+              </div>
+              <span class="project-num">02</span>
             </div>
           </article>
 
+          <!-- 03: AURUM Studio Wireless -->
           <article class="project-card reveal" data-category="ia">
             <a href="#" class="project-media" data-case="aurum-studio">
               <img src="assets/images/produccion/aurum-studio/01-hero.png" alt="AURUM Studio Wireless — hero"
@@ -152,12 +143,15 @@
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Contenido con IA</span>
+              <div>
+                <span class="project-cat">Contenido con IA</span>
                 <h3>AURUM Studio Wireless</h3>
-              </div><span class="project-num">03</span>
+              </div>
+              <span class="project-num">03</span>
             </div>
           </article>
 
+          <!-- 04: CaféLoop Identidad -->
           <article class="project-card reveal" data-category="diseno">
             <a href="#" class="project-media" data-case="cafeloop">
               <img src="assets/images/produccion/cafeloop/06-identidad-marca.png" alt="CaféLoop — Identidad de marca"
@@ -165,73 +159,94 @@
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Diseño gráfico</span>
+              <div>
+                <span class="project-cat">Diseño gráfico</span>
                 <h3>CaféLoop — Identidad & Campaña D2C</h3>
-              </div><span class="project-num">04</span>
+              </div>
+              <span class="project-num">04</span>
             </div>
-
           </article>
 
+          <!-- 05: Inglaterra -->
           <article class="project-card reveal" data-category="video">
-            <a href="#" class="project-media" data-case="inglaterra"
-              style="background-image:url('assets/images/PIEZA-09-poster.jpg');background-size:cover;background-position:center;">
+            <a href="#" class="project-media" data-case="inglaterra">
               <img src="assets/images/PIEZA-09-poster.jpg" alt="La noche que le ganamos a Inglaterra" loading="lazy">
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Video · Storytelling</span>
+              <div>
+                <span class="project-cat">Video · Storytelling</span>
                 <h3>La noche que le ganamos a Inglaterra</h3>
-              </div><span class="project-num">05</span>
+              </div>
+              <span class="project-num">05</span>
             </div>
           </article>
 
-          <!-- Nueva Tarjeta: CaféLoop B2B -->
+          <!-- 06: CaféLoop B2B -->
           <article class="project-card reveal" data-category="video">
-            <a href="#" class="project-media" data-case="cafeloop-b2b"
-              style="background-image:url('assets/images/PIEZA-10-poster.jpg');background-size:cover;background-position:center;">
+            <a href="#" class="project-media" data-case="cafeloop-b2b">
               <img src="assets/images/PIEZA-10-poster.jpg" alt="CaféLoop — Spot Lanzamiento B2B" loading="lazy">
               <span class="project-arrow">↗</span>
             </a>
             <div class="project-info">
-              <div><span class="project-cat">Video · Comercial B2B</span>
+              <div>
+                <span class="project-cat">Video · Comercial B2B</span>
                 <h3>CaféLoop — Spot Lanzamiento B2B</h3>
-              </div><span class="project-num">06</span>
+              </div>
+              <span class="project-num">06</span>
+            </div>
+          </article>
+
+          <!-- 07: Video de presentación (Loom) -->
+          <article class="project-card span-12 reveal" data-category="video">
+            <div class="project-media loom-media">
+              <iframe
+                src="https://www.loom.com/embed/4ac26484ecfe44d68efa7958d44baeb3?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true"
+                title="Video de presentación — Nahuel Gonzalez"
+                allow="fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-cat">Presentación · Video</span>
+                <h3>Conocé mi trabajo en 1 minuto</h3>
+              </div>
+              <span class="project-num">07</span>
             </div>
           </article>
         </div>
       </section>
-      
-      <!-- NUEVA TARJETA: Video de presentación (Loom) -->
-<article class="project-card reveal" data-category="video">
-  <div class="project-media loom-media">
-    <iframe
-      src="https://www.loom.com/embed/4ac26484ecfe44d68efa7958d44baeb3?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true"
-      title="Video de presentación — Nahuel Gonzalez"
-      allow="fullscreen; picture-in-picture"
-      allowfullscreen
-      loading="lazy">
-    </iframe>
-  </div>
-  <div class="project-info">
-    <div>
-      <span class="project-cat">Presentación · Video</span>
-      <h3>Conocé mi trabajo en 1 minuto</h3>
-    </div>
-    <span class="project-num">07</span>
-  </div>
-</article>
+
+      <section class="section about" id="sobre-mi">
+        <div class="about-grid">
+          <div class="about-intro reveal">
+            <h2>Un perfil creativo que también entiende cómo funciona la <em>tecnología.</em></h2>
+          </div>
+          <div class="about-copy reveal">
+            <p>Soy comunicador social con formación en redacción, edición audiovisual y programación. Trabajo en la
+              intersección entre idea, diseño y tecnología: desarrollo piezas visuales, videos y contenidos digitales
+              con criterio de marca, velocidad de producción y apoyo de herramientas de IA.</p>
+            <p>Mi diferencial es poder moverme entre lo creativo y lo técnico: pensar una pieza, producirla, adaptarla a
+              distintos formatos y entender las herramientas digitales que hacen posible escalar el trabajo.</p>
+            <div class="skill-list" aria-label="Herramientas principales">
+              <span>Photoshop</span><span>Illustrator</span><span>Premiere</span><span>CapCut</span><span>Canva</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Programación</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="section tools" id="herramientas">
-        <div class="section-label reveal"></div>
         <div class="tools-head reveal">
           <h2>Las herramientas cambian.<br><em>El criterio permanece.</em></h2>
           <p>Trabajo con un stack flexible para producir, iterar y adaptar contenido según el objetivo, el canal y el
             ritmo del equipo.</p>
         </div>
         <div class="tools-grid">
-          <div class="tool-card reveal"><span class="tool-mark">Ca</span>
-            <h3>Canva</h3>
-            <p>Diseño · Presentaciones · Social</p>
+          <div class="tool-card reveal"><span class="tool-mark">Pr</span>
+            <h3>Premiere</h3>
+            <p>Edición avanzada · Color · Ritmo narrativo</p>
           </div>
           <div class="tool-card reveal"><span class="tool-mark">Ps</span>
             <h3>Photoshop</h3>
@@ -245,9 +260,9 @@
             <h3>CapCut</h3>
             <p>Edición · Reels · Video vertical</p>
           </div>
-          <div class="tool-card reveal"><span class="tool-mark">Pr</span>
-            <h3>Premiere</h3>
-            <p>Edición avanzada · Color · Ritmo narrativo</p>
+          <div class="tool-card reveal"><span class="tool-mark">Ca</span>
+            <h3>Canva</h3>
+            <p>Diseño · Presentaciones · Social</p>
           </div>
           <div class="tool-card reveal"><span class="tool-mark">G</span>
             <h3>ChatGPT</h3>
@@ -270,7 +285,6 @@
 
       <section class="section contact" id="contacto">
         <div class="contact-panel reveal">
-          <div class="section-label"></div>
           <h2>¿Buscás a alguien para tu equipo de contenido y diseño?</h2>
           <p>Estoy disponible para proyectos, equipos internos y roles full-time orientados a contenido digital, diseño,
             video y marketing.</p>
