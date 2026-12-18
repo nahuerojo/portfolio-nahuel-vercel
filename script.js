@@ -251,3 +251,13 @@ document.querySelectorAll('[data-close-case]').forEach((button) => button.addEve
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && caseModal.classList.contains('open')) closeCase();
 });
+
+// Grilla interactiva reactiva al cursor
+let mouseRaf;
+window.addEventListener('pointermove', (event) => {
+  if (mouseRaf) cancelAnimationFrame(mouseRaf);
+  mouseRaf = requestAnimationFrame(() => {
+    document.documentElement.style.setProperty('--mouse-x', `${event.clientX}px`);
+    document.documentElement.style.setProperty('--mouse-y', `${event.clientY}px`);
+  });
+}, { passive: true });
